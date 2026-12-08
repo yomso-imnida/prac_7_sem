@@ -38,6 +38,7 @@ if(BUILD_TESTING)
 
     add_executable(function_library_tests
         tests/function_tests.cpp
+        tests/basic_functions_tests.cpp
         tests/factory_tests.cpp
         tests/operators_tests.cpp
         tests/operator_compatibility_tests.cpp
