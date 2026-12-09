@@ -26,6 +26,15 @@ target_include_directories(function_library
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
+# Пример использования библиотеки
+add_executable(function_library_example
+    examples/main.cpp
+)
+
+target_link_libraries(function_library_example
+    PRIVATE function_library
+)
+
 # Тестирование
 include(CTest)
 
