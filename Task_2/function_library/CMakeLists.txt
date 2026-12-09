@@ -16,6 +16,11 @@ add_library(function_library STATIC
     src/plot.cpp
 )
 
+# Подключение Signalsmith Plot
+target_include_directories(function_library SYSTEM PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/signalsmith_plot"
+)
+
 target_include_directories(function_library
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
