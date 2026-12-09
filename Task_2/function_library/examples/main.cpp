@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
+#include <stdexcept>
 
 int main() {
     // Создаём фабрику со стандартными математическими функциями
@@ -54,6 +55,13 @@ int main() {
     std::cout << product.ToString() << " = " << product(x) << '\n';
 
     std::cout << quotient.ToString() << " = " << quotient(x) << '\n';
+
+    // Проверяем исключение при неподдерживаемом типе
+    try {
+        (void)(*identity + "abc");
+    } catch (const std::logic_error& error) {
+        std::cout << "\nUnsupported operand: " << error.what() << '\n';
+    }
 
     // Проверяем производную составного выражения
     std::cout << "\nComposite derivative:\n";
