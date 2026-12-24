@@ -26,6 +26,14 @@ add_library(life_core STATIC
 target_include_directories(life_core PUBLIC include)
 enable_project_warnings(life_core)
 
+# Генетический алгоритм
+add_library(ga_core STATIC
+    src/ga/life_fitness.cpp
+)
+
+target_link_libraries(ga_core PUBLIC life_core)
+enable_project_warnings(ga_core)
+
 # Подключение тестирования
 include(CTest)
 
@@ -43,9 +51,10 @@ if(BUILD_TESTING)
     message(STATUS "Google Test and Google Mock are available")
     add_executable(ga_tests
         tests/life_engine_tests.cpp
+        tests/fitness_tests.cpp
     )
 
-    target_link_libraries(ga_tests PRIVATE life_core GTest::gmock_main)
+    target_link_libraries(ga_tests PRIVATE life_core ga_core GTest::gmock_main)
     enable_project_warnings(ga_tests)
 
     gtest_discover_tests(ga_tests)
