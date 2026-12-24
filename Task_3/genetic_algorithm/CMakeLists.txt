@@ -18,6 +18,14 @@ function(enable_project_warnings target)
     endif()
 endfunction()
 
+# Движок клеточного автомата
+add_library(life_core STATIC
+    src/life/life_engine.cpp
+)
+
+target_include_directories(life_core PUBLIC include)
+enable_project_warnings(life_core)
+
 # Подключение тестирования
 include(CTest)
 
@@ -33,4 +41,12 @@ if(BUILD_TESTING)
     include(GoogleTest)
 
     message(STATUS "Google Test and Google Mock are available")
+    add_executable(ga_tests
+        tests/life_engine_tests.cpp
+    )
+
+    target_link_libraries(ga_tests PRIVATE life_core GTest::gmock_main)
+    enable_project_warnings(ga_tests)
+
+    gtest_discover_tests(ga_tests)
 endif()
