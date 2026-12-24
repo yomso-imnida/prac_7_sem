@@ -29,6 +29,7 @@ enable_project_warnings(life_core)
 # Генетический алгоритм
 add_library(ga_core STATIC
     src/ga/life_fitness.cpp
+    src/ga/proportional_selection.cpp
 )
 
 target_link_libraries(ga_core PUBLIC life_core)
@@ -52,6 +53,7 @@ if(BUILD_TESTING)
     add_executable(ga_tests
         tests/life_engine_tests.cpp
         tests/fitness_tests.cpp
+        tests/selection_tests.cpp
     )
 
     target_link_libraries(ga_tests PRIVATE life_core ga_core GTest::gmock_main)
