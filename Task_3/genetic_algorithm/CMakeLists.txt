@@ -31,6 +31,7 @@ add_library(ga_core STATIC
     src/ga/life_fitness.cpp
     src/ga/proportional_selection.cpp
     src/ga/two_point_crossover.cpp
+    src/ga/bit_flip_mutation.cpp
 )
 
 target_link_libraries(ga_core PUBLIC life_core)
@@ -56,6 +57,7 @@ if(BUILD_TESTING)
         tests/fitness_tests.cpp
         tests/selection_tests.cpp
         tests/crossover_tests.cpp
+        tests/mutation_tests.cpp
     )
 
     target_link_libraries(ga_tests PRIVATE life_core ga_core GTest::gmock_main)
