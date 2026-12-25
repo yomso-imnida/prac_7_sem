@@ -7,13 +7,17 @@
 
 namespace ga {
 
+// Оценка конфигураций клеточного автомата
 class LifeFitness final : public IFitness {
 public:
+    // Задание количества шагов моделирования
     explicit LifeFitness(int steps = kDefaultSteps);
 
+    // Вычисление критерия, допустимости и штрафа
     [[nodiscard]] FitnessResult Evaluate(const life::Field& field) const override;
 
 private:
+    // Количество шагов моделирования по умолчанию
     static constexpr int kDefaultSteps = 100;
 
     std::size_t steps_;
