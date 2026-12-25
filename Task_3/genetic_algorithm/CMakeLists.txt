@@ -45,6 +45,19 @@ add_library(field_io STATIC
 target_include_directories(field_io PUBLIC include)
 enable_project_warnings(field_io)
 
+# Исполняемый файл для одного запуска генетического алгоритма
+add_executable(ga_solver
+    src/main.cpp
+)
+
+target_link_libraries(ga_solver PRIVATE
+    ga_core
+    life_core
+    field_io
+)
+
+enable_project_warnings(ga_solver)
+
 # Подключение тестирования
 include(CTest)
 
@@ -79,4 +92,12 @@ if(BUILD_TESTING)
     enable_project_warnings(ga_tests)
 
     gtest_discover_tests(ga_tests)
+
+    # Проверка параметров командной строки
+    add_test(
+        NAME CommandLineTest
+        COMMAND ${CMAKE_COMMAND}
+            "-DSOLVER=$<TARGET_FILE:ga_solver>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_tests.cmake"
+    )
 endif()
