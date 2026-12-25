@@ -42,6 +42,7 @@ enable_project_warnings(ga_core)
 add_library(field_io STATIC
     src/io/field_io.cpp
 )
+
 target_include_directories(field_io PUBLIC include)
 enable_project_warnings(field_io)
 
@@ -58,6 +59,38 @@ target_link_libraries(ga_solver PRIVATE
 
 enable_project_warnings(ga_solver)
 
+# Подключение поддержки стандартных потоков
+find_package(Threads REQUIRED)
+
+# Библиотека консольной визуализации
+add_library(visualization_core STATIC
+    src/visualization/visualizer.cpp
+)
+
+target_include_directories(visualization_core PUBLIC include)
+
+target_link_libraries(visualization_core
+    PUBLIC
+        life_core
+    PRIVATE
+        field_io
+        Threads::Threads
+)
+
+enable_project_warnings(visualization_core)
+
+# Исполняемый файл консольного визуализатора
+add_executable(life_visualizer
+    src/visualization/main.cpp
+)
+
+target_link_libraries(life_visualizer PRIVATE
+    visualization_core
+    field_io
+)
+
+enable_project_warnings(life_visualizer)
+
 # Подключение тестирования
 include(CTest)
 
@@ -73,6 +106,7 @@ if(BUILD_TESTING)
     include(GoogleTest)
 
     message(STATUS "Google Test and Google Mock are available")
+
     add_executable(ga_tests
         tests/life_engine_tests.cpp
         tests/fitness_tests.cpp
@@ -81,23 +115,38 @@ if(BUILD_TESTING)
         tests/mutation_tests.cpp
         tests/genetic_algorithm_tests.cpp
         tests/field_io_tests.cpp
+        tests/visualizer_tests.cpp
     )
 
     target_link_libraries(ga_tests PRIVATE
         life_core
         ga_core
         field_io
+        visualization_core
         GTest::gmock_main
     )
+
     enable_project_warnings(ga_tests)
 
     gtest_discover_tests(ga_tests)
 
-    # Проверка параметров командной строки
+    # Проверка параметров командной строки генетического алгоритма
     add_test(
         NAME CommandLineTest
         COMMAND ${CMAKE_COMMAND}
             "-DSOLVER=$<TARGET_FILE:ga_solver>"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_tests.cmake"
+    )
+
+    # Проверка параметров командной строки визуализатора
+    add_test(
+        NAME VisualizerCommandLineTest
+        COMMAND ${CMAKE_COMMAND}
+            "-DVISUALIZER=$<TARGET_FILE:life_visualizer>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/visualizer_cli_tests.cmake"
+    )
+
+    set_tests_properties(VisualizerCommandLineTest PROPERTIES
+        TIMEOUT 10
     )
 endif()
