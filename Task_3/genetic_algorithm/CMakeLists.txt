@@ -38,6 +38,13 @@ add_library(ga_core STATIC
 target_link_libraries(ga_core PUBLIC life_core)
 enable_project_warnings(ga_core)
 
+# Чтение и сохранение конфигураций поля
+add_library(field_io STATIC
+    src/io/field_io.cpp
+)
+target_include_directories(field_io PUBLIC include)
+enable_project_warnings(field_io)
+
 # Подключение тестирования
 include(CTest)
 
@@ -60,9 +67,15 @@ if(BUILD_TESTING)
         tests/crossover_tests.cpp
         tests/mutation_tests.cpp
         tests/genetic_algorithm_tests.cpp
+        tests/field_io_tests.cpp
     )
 
-    target_link_libraries(ga_tests PRIVATE life_core ga_core GTest::gmock_main)
+    target_link_libraries(ga_tests PRIVATE
+        life_core
+        ga_core
+        field_io
+        GTest::gmock_main
+    )
     enable_project_warnings(ga_tests)
 
     gtest_discover_tests(ga_tests)
